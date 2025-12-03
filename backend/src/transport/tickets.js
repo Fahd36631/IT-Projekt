@@ -18,7 +18,7 @@ router.post('/', async (req, res)=>{
 })
 
 router.get('/', async (req, res)=>{
-  const { status, assignee, priority, type, created_by } = req.query
+  const { status, assignee, priority, type, created_by, from, to } = req.query
   const rows = await query(
     `SELECT t.*,
             u.name as created_by_name,
@@ -71,6 +71,8 @@ router.get('/', async (req, res)=>{
        AND (:priority IS NULL OR t.priority = :priority)
        AND (:type IS NULL OR t.device_type = :type)
        AND (:created_by IS NULL OR t.created_by = :created_by)
+       AND (:from IS NULL OR DATE(t.created_at) >= :from)
+       AND (:to IS NULL OR DATE(t.created_at) <= :to)
      ORDER BY t.created_at DESC
      LIMIT 200`,
     {
@@ -79,6 +81,8 @@ router.get('/', async (req, res)=>{
       priority: priority || null,
       type: type || null,
       created_by: created_by || null,
+      from: from || null,
+      to: to || null,
     }
   );
   res.json(rows)

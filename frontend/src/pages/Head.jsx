@@ -38,6 +38,9 @@ export default function Head(){
       const filterParams = Object.fromEntries(
         Object.entries(filters).filter(([, value]) => value && value !== 'ALL')
       )
+      // Add date filters to ticket params
+      if(from) filterParams.from = from
+      if(to) filterParams.to = to
 
       const [s, t] = await Promise.all([
         api.get('/stats/overview', { params: statsParams }).then(r=>r.data),
@@ -256,7 +259,7 @@ export default function Head(){
                       <td className="px-6 py-4 align-top text-gray-700">{t.assignee_name || '-'}</td>
                       <td className="px-6 py-4 align-top text-gray-600">{t.start_note || '-'}</td>
                       <td className="px-6 py-4 align-top text-gray-600">{t.tech_note || '-'}</td>
-                      <td className="px-6 py-4 align-top text-gray-700">{new Date(t.created_at).toLocaleString('ar-SA')}</td>
+                      <td className="px-6 py-4 align-top text-gray-700">{new Date(t.created_at).toLocaleString('en-US')}</td>
                       <td className="px-6 py-4 align-top">
                         {(t.status === 'NEW' || t.status === 'RETURNED') && (
                           <button onClick={()=>{ setSelectedTicket(t.id); loadTechs() }} className="btn-primary px-4 py-1.5 text-xs">

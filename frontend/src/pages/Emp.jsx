@@ -318,14 +318,14 @@ function TicketCard({ ticket, variant }){
         <div className="flex items-center justify-between">
           <span className="font-medium text-gray-500">آخر تحديث</span>
           <span className="text-gray-900">
-            {new Date(ticket.updated_at).toLocaleString("ar-SA")}
+            {new Date(ticket.updated_at).toLocaleString("en-US")}
           </span>
         </div>
         {variant === "history" && ticket.closed_at && (
           <div className="flex items-center justify-between">
             <span className="font-medium text-gray-500">تاريخ الإغلاق</span>
             <span className="text-gray-900">
-              {new Date(ticket.closed_at).toLocaleString("ar-SA")}
+              {new Date(ticket.closed_at).toLocaleString("en-US")}
             </span>
           </div>
         )}
