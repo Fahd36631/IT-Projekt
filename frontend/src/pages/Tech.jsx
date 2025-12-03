@@ -57,8 +57,7 @@ export default function Tech(){
     }
     try {
       if(action === 'start') {
-        await api.post(`/tickets/${selected}/start`)
-        await api.post(`/tickets/${selected}/comment`, { message: actionNote })
+        await api.post(`/tickets/${selected}/start`, { message: actionNote });
         setInfo('تم بدء العمل على الطلب')
       } else if(action === 'resolve') {
         await api.post(`/tickets/${selected}/resolve`, { message: actionNote })

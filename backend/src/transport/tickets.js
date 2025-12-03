@@ -31,12 +31,38 @@ router.get('/', async (req, res)=>{
               LIMIT 1
             ) as assign_note,
             (
+              SELECT tls.message
+              FROM ticket_logs tls
+              WHERE tls.ticket_id = t.id AND tls.action = 'START'
+              ORDER BY tls.created_at DESC
+              LIMIT 1
+            ) as start_note,
+            (
               SELECT tl2.message
               FROM ticket_logs tl2
               WHERE tl2.ticket_id = t.id AND tl2.action IN ('RESOLVE','DEFECT','RETURN')
               ORDER BY tl2.created_at DESC
               LIMIT 1
-            ) as latest_comment
+            ) as latest_comment,
+            (
+              CASE
+                WHEN t.status IN ('DONE','DEFECT','RETURNED') THEN (
+                  SELECT tl2.message
+                  FROM ticket_logs tl2
+                  WHERE tl2.ticket_id = t.id AND tl2.action IN ('RESOLVE','DEFECT','RETURN')
+                  ORDER BY tl2.created_at DESC
+                  LIMIT 1
+                )
+                WHEN t.status = 'IN_PROGRESS' THEN (
+                  SELECT tls.message
+                  FROM ticket_logs tls
+                  WHERE tls.ticket_id = t.id AND tls.action = 'START'
+                  ORDER BY tls.created_at DESC
+                  LIMIT 1
+                )
+                ELSE NULL
+              END
+            ) as tech_note
      FROM tickets t
      LEFT JOIN users u ON u.id = t.created_by
       LEFT JOIN users a ON a.id = t.assignee_id
@@ -52,9 +78,9 @@ router.get('/', async (req, res)=>{
       assignee: assignee || null,
       priority: priority || null,
       type: type || null,
-      created_by: created_by || null
+      created_by: created_by || null,
     }
-  )
+  );
   res.json(rows)
 })
 
@@ -78,9 +104,18 @@ router.post('/:id/assign', requireRole('HEAD'), async (req, res, next)=>{
 })
 
 router.post('/:id/start', requireRole('TECH'), async (req, res)=>{
-  await query('UPDATE tickets SET status = "IN_PROGRESS" WHERE id = :id', { id: req.params.id })
-  await log(req.params.id, req.user.id, 'START', 'بدء العمل')
-  res.json({ ok:true })
+  const { message } = req.body;
+  try {
+    // Only update status and record a START log with the optional message.
+    await query('UPDATE tickets SET status = "IN_PROGRESS" WHERE id = :id', {
+      id: req.params.id,
+    });
+    await log(req.params.id, req.user.id, "START", message || "بدء العمل");
+    res.json({ ok: true });
+  } catch (err) {
+    console.error("Start ticket failed:", err);
+    res.status(500).json({ error: "FAILED" });
+  }
 })
 
 router.post('/:id/resolve', requireRole('TECH'), async (req, res)=>{

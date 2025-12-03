@@ -232,6 +232,7 @@ export default function Head(){
                     <th className="px-6 py-4 font-medium min-w-[160px]">الحالة</th>
                     <th className="px-6 py-4 font-medium min-w-[260px]">سير العمل</th>
                     <th className="px-6 py-4 font-medium min-w-[140px]">المُكلّف</th>
+                    <th className="px-6 py-4 font-medium min-w-[200px]">ملاحظة الفني أثناء العمل</th>
                     <th className="px-6 py-4 font-medium min-w-[200px]">ملاحظة الفني</th>
                     <th className="px-6 py-4 font-medium min-w-[160px]">أُنشئ في</th>
                     <th className="px-6 py-4 font-medium">إجراءات</th>
@@ -253,7 +254,8 @@ export default function Head(){
                         <TicketProgress status={t.status} />
                       </td>
                       <td className="px-6 py-4 align-top text-gray-700">{t.assignee_name || '-'}</td>
-                      <td className="px-6 py-4 align-top text-gray-600">{t.latest_comment || '-'}</td>
+                      <td className="px-6 py-4 align-top text-gray-600">{t.start_note || '-'}</td>
+                      <td className="px-6 py-4 align-top text-gray-600">{t.tech_note || '-'}</td>
                       <td className="px-6 py-4 align-top text-gray-700">{new Date(t.created_at).toLocaleString('ar-SA')}</td>
                       <td className="px-6 py-4 align-top">
                         {(t.status === 'NEW' || t.status === 'RETURNED') && (

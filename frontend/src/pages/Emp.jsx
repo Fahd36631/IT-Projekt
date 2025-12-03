@@ -274,49 +274,82 @@ function formatEmployeeStatus(status){
 // ==================== UI Components ====================
 
 function TicketCard({ ticket, variant }){
-  const priorityAccent = getPriorityAccent(ticket.priority)
-  const statusBadge = getStatusBadge(ticket.status)
-  const priorityBadge = getPriorityBadge(ticket.priority)
-  const noteContent = variant === 'history' ? (ticket.latest_comment || ticket.notes || '-') : ticket.latest_comment
+  const priorityAccent = getPriorityAccent(ticket.priority);
+  const statusBadge = getStatusBadge(ticket.status);
+  const priorityBadge = getPriorityBadge(ticket.priority);
+  // Show tech_note if available (either start_note during IN_PROGRESS or final comment after completion)
+  const noteContent =
+    variant === "history"
+      ? ticket.latest_comment || ticket.notes || "-"
+      : ticket.tech_note || ticket.notes || "-";
+  // Show start_note always if it exists
+  const startNoteContent = ticket.start_note || null;
 
   return (
     <article className="relative overflow-hidden rounded-3xl border border-gray-200 bg-white/95 p-8 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
-      <div className={`absolute inset-y-6 right-0 w-1 rounded-full ${priorityAccent}`}></div>
+      <div
+        className={`absolute inset-y-6 right-0 w-1 rounded-full ${priorityAccent}`}
+      ></div>
 
       <div className="flex items-start justify-between gap-4">
         <div>
-          <div className="text-lg font-semibold text-gray-900">طلب #{ticket.id}</div>
-          <div className="mt-1 text-sm text-gray-500">{ticket.device_type} • {ticket.device_category || 'غير محدد'}</div>
+          <div className="text-lg font-semibold text-gray-900">
+            طلب #{ticket.id}
+          </div>
+          <div className="mt-1 text-sm text-gray-500">
+            {ticket.device_type} • {ticket.device_category || "غير محدد"}
+          </div>
         </div>
         <div className="flex flex-col items-end gap-2">
-          <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${statusBadge}`}>{formatEmployeeStatus(ticket.status)}</span>
-          <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${priorityBadge}`}>{mapPriority(ticket.priority)}</span>
+          <span
+            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${statusBadge}`}
+          >
+            {formatEmployeeStatus(ticket.status)}
+          </span>
+          <span
+            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${priorityBadge}`}
+          >
+            {mapPriority(ticket.priority)}
+          </span>
         </div>
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-3 text-sm text-gray-600">
         <div className="flex items-center justify-between">
           <span className="font-medium text-gray-500">آخر تحديث</span>
-          <span className="text-gray-900">{new Date(ticket.updated_at).toLocaleString('ar-SA')}</span>
+          <span className="text-gray-900">
+            {new Date(ticket.updated_at).toLocaleString("ar-SA")}
+          </span>
         </div>
-        {variant === 'history' && ticket.closed_at && (
+        {variant === "history" && ticket.closed_at && (
           <div className="flex items-center justify-between">
             <span className="font-medium text-gray-500">تاريخ الإغلاق</span>
-            <span className="text-gray-900">{new Date(ticket.closed_at).toLocaleString('ar-SA')}</span>
+            <span className="text-gray-900">
+              {new Date(ticket.closed_at).toLocaleString("ar-SA")}
+            </span>
           </div>
         )}
       </div>
 
+      {startNoteContent && (
+        <div className="mt-6 rounded-2xl bg-amber-50 p-4 text-sm text-amber-700 border border-amber-200">
+          <div className="mb-2 text-xs font-semibold text-amber-600">
+            ملاحظة الفني أثناء العمل
+          </div>
+          <p className="leading-relaxed">{startNoteContent}</p>
+        </div>
+      )}
+
       {noteContent && (
         <div className="mt-6 rounded-2xl bg-gray-50 p-4 text-sm text-gray-700">
           <div className="mb-2 text-xs font-semibold text-gray-500">
-            {variant === 'history' ? 'ملخص الفني' : 'ملاحظة الفني'}
+            {variant === "history" ? "ملخص الفني" : "ملاحظة الفني"}
           </div>
           <p className="leading-relaxed">{noteContent}</p>
         </div>
       )}
     </article>
-  )
+  );
 }
 
 function getPriorityAccent(priority){
