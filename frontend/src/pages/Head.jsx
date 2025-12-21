@@ -105,13 +105,16 @@ export default function Head(){
   return (
     <div className="page-bg page-container">
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur sticky top-0 z-30 border-b">
+      <header className="bg-white/95 backdrop-blur-xl sticky top-0 z-30 border-b border-blue-100/50 shadow-sm">
         <div className="container-rtl py-3 flex flex-wrap items-center justify-between gap-3 pointer-events-auto">
           <div className="flex items-center gap-3">
-            <img src="/MOIALOGO.svg" alt="الشعار" className="h-9" />
+            <div className="relative">
+              <div className="absolute inset-0 bg-blue-100/30 blur-xl rounded-lg"></div>
+              <img src="/logo.jpeg" alt="شعار مطارات طيبة" className="relative h-12 w-auto object-contain" />
+            </div>
             <div>
-              <div className="text-primary font-semibold">رئيس القسم</div>
-              <div className="text-xs text-gray-500">نظام تذاكر الدعم الفني</div>
+              <div className="text-blue-700 font-semibold">رئيس القسم</div>
+              <div className="text-xs text-blue-600/70">نظام تذاكر الدعم الفني</div>
             </div>
           </div>
           <nav className="hidden md:flex items-center gap-2 text-sm">
@@ -128,7 +131,7 @@ export default function Head(){
           <div className="flex w-full flex-wrap items-center gap-2 text-xs md:hidden">
             <button
               onClick={()=>setTab('users')}
-              className={`flex-1 rounded-full px-4 py-2 font-semibold ${tab==='users' ? 'bg-primary text-white' : 'bg-white/80 border border-primary/20 text-primary'}`}
+              className={`flex-1 rounded-full px-4 py-2 font-semibold transition-all ${tab==='users' ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-md' : 'bg-white/80 border border-blue-200/50 text-blue-700 hover:border-blue-300/70'}`}
             >
               إدارة المستخدمين
             </button>
@@ -153,7 +156,7 @@ export default function Head(){
           </div>
         </div>
         {/* quick abilities summary bar */}
-        <div className="container-rtl pb-6 grid gap-3 text-xs text-primary/80 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="container-rtl pb-6 grid gap-3 text-xs text-blue-700/80 sm:grid-cols-2 lg:grid-cols-4">
           <Ability>إنشاء حسابات (يتحقق من التكرار)</Ability>
           <Ability>الاطلاع والبحث وتقفيل الطلبات</Ability>
           <Ability>توجيه الطلب لفني حسب التخصص</Ability>
@@ -198,12 +201,12 @@ export default function Head(){
       )}
 
       {tab==='tickets' && (
-      <SectionShell
-        ref={ticketsRef}
-        title="إدارة الطلبات"
-        subtitle="تحكّم كامل في طلبات الدعم مع إمكانية التصفية والتوجيه المباشر."
-        footerContent={<div className="text-xs text-gray-500">معدل الإكمال: {ratioDone}%</div>}
-      >
+        <SectionShell
+          ref={ticketsRef}
+          title="إدارة الطلبات"
+          subtitle="تحكّم كامل في طلبات الدعم مع إمكانية التصفية والتوجيه المباشر."
+          footerContent={<div className="text-xs text-blue-600/70">معدل الإكمال: <span className="font-semibold text-blue-700">{ratioDone}%</span></div>}
+        >
           <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           <Select label="الحالة" value={filters.status} onChange={v=>setFilters(f=>({...f, status:v}))} options={[['','الكل'],['NEW','جديد'],['ASSIGNED','موجّه'],['IN_PROGRESS','قيد التنفيذ'],['DONE','مكتمل'],['DEFECT','تالف'],['RETURNED','مُعاد']]} />
           <Select label="الأولوية" value={filters.priority} onChange={v=>setFilters(f=>({...f, priority:v}))} options={[['','الكل'],['LOW','منخفض'],['MED','متوسط'],['HIGH','مرتفع'],['URGENT','عاجل']]} />
@@ -211,13 +214,13 @@ export default function Head(){
           <DateInput label="من" value={from} onChange={setFrom} />
           <DateInput label="إلى" value={to} onChange={setTo} />
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-            <button onClick={load} className="btn-primary whitespace-nowrap text-sm font-semibold shadow-lg shadow-primary/20">تحديث</button>
+            <button onClick={load} className="whitespace-nowrap text-sm font-semibold bg-gradient-to-r from-blue-600 to-blue-500 text-white px-5 py-2.5 rounded-2xl shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/35 transition-all">تحديث</button>
           </div>
         </div>
 
-        <div className="mt-8 rounded-3xl border border-primary/10 bg-white/70 shadow-inner overflow-hidden">
+          <div className="mt-8 rounded-3xl border border-blue-200/30 bg-white/90 shadow-lg overflow-hidden">
           <div className="hidden lg:flex justify-end px-6 py-4 text-xs text-gray-500 gap-3 bg-white/60 border-b">
-            <LegendDot className="bg-primary" />
+            <LegendDot className="bg-blue-500" />
             <span>منجز</span>
             <LegendDot className="bg-gray-200" />
             <span>لم يبدأ</span>
@@ -248,7 +251,7 @@ export default function Head(){
                       <td className="px-6 py-4 align-top text-gray-700">{t.device_type}</td>
                       <td className="px-6 py-4 align-top text-gray-700">{mapPriority(t.priority)}</td>
                       <td className="px-6 py-4 align-top">
-                        <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold ${statusBadgeClass(t.status)}`}>
+                        <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${statusBadgeClass(t.status)}`}>
                           <span className={`w-1.5 h-1.5 rounded-full ${statusDotClass(t.status)}`}></span>
                           {mapStatus(t.status)}
                         </span>
@@ -262,7 +265,7 @@ export default function Head(){
                       <td className="px-6 py-4 align-top text-gray-700">{new Date(t.created_at).toLocaleString('en-US')}</td>
                       <td className="px-6 py-4 align-top">
                         {(t.status === 'NEW' || t.status === 'RETURNED') && (
-                          <button onClick={()=>{ setSelectedTicket(t.id); loadTechs() }} className="btn-primary px-4 py-1.5 text-xs">
+                          <button onClick={()=>{ setSelectedTicket(t.id); loadTechs() }} className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-4 py-1.5 text-xs rounded-lg shadow-md hover:shadow-lg transition-all">
                             توجيه
                           </button>
                         )}
@@ -285,12 +288,12 @@ export default function Head(){
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="rounded-3xl border border-primary/10 bg-white/80 p-6 sm:p-8 shadow-[0_25px_60px_-45px_rgba(9,84,66,0.45)] flex flex-col">
               <div>
-                <h3 className="text-lg font-semibold text-primary">بحث المستخدمين</h3>
-                <p className="text-sm text-gray-500 mt-1">البحث بالاسم أو البريد الإلكتروني لاستعراض الحسابات الموجودة.</p>
+                <h3 className="text-lg font-semibold text-blue-700">بحث المستخدمين</h3>
+                <p className="text-sm text-blue-600/70 mt-1">البحث بالاسم أو البريد الإلكتروني لاستعراض الحسابات الموجودة.</p>
               </div>
               <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                <input value={uQuery} onChange={e=>setUQuery(e.target.value)} placeholder="اسم / بريد" className="flex-1 rounded-2xl border border-primary/20 bg-white/60 px-4 py-3 text-sm shadow-inner focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
-                <button className="btn-primary px-6 py-3 text-sm font-semibold" onClick={()=>fetchUsers(uQuery)}>بحث</button>
+                <input value={uQuery} onChange={e=>setUQuery(e.target.value)} placeholder="اسم / بريد" className="flex-1 rounded-2xl border border-blue-200/50 bg-white/80 px-4 py-3 text-sm shadow-inner focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200/50 transition-all" />
+                <button className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-6 py-3 text-sm font-semibold rounded-2xl shadow-md hover:shadow-lg transition-all" onClick={()=>fetchUsers(uQuery)}>بحث</button>
               </div>
               <ul className="mt-6 divide-y divide-primary/10 text-sm flex-1 overflow-auto">
                 {uList.map(u=> (
@@ -300,7 +303,7 @@ export default function Head(){
                       <div className="text-xs text-gray-500">{u.email}</div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">{u.role}</span>
+                      <span className="text-xs font-semibold text-blue-700 bg-blue-100/80 px-3 py-1 rounded-full">{u.role}</span>
                       <button
                         title="حذف المستخدم"
                         onClick={async ()=>{
@@ -323,21 +326,21 @@ export default function Head(){
             </div>
             <div className="rounded-3xl border border-primary/10 bg-white/80 p-6 sm:p-8 shadow-[0_25px_60px_-45px_rgba(9,84,66,0.45)]">
               <div>
-                <h3 className="text-lg font-semibold text-primary">إنشاء حساب جديد</h3>
-                <p className="text-sm text-gray-500 mt-1">تحقق تلقائي من التكرار لضمان عدم تكرار المستخدمين.</p>
+                <h3 className="text-lg font-semibold text-blue-700">إنشاء حساب جديد</h3>
+                <p className="text-sm text-blue-600/70 mt-1">تحقق تلقائي من التكرار لضمان عدم تكرار المستخدمين.</p>
               </div>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <input value={uName} onChange={e=>setUName(e.target.value)} placeholder="الاسم" className="rounded-2xl border border-primary/20 bg-white/60 px-4 py-3 text-sm shadow-inner focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
-                <input value={uEmail} onChange={e=>setUEmail(e.target.value)} placeholder="البريد الإلكتروني" className="rounded-2xl border border-primary/20 bg-white/60 px-4 py-3 text-sm shadow-inner focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
-                <select value={uRole} onChange={e=>setURole(e.target.value)} className="rounded-2xl border border-primary/20 bg-white/60 px-4 py-3 text-sm shadow-inner focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                <input value={uName} onChange={e=>setUName(e.target.value)} placeholder="الاسم" className="rounded-2xl border border-blue-200/50 bg-white/80 px-4 py-3 text-sm shadow-inner focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200/50 transition-all" />
+                <input value={uEmail} onChange={e=>setUEmail(e.target.value)} placeholder="البريد الإلكتروني" className="rounded-2xl border border-blue-200/50 bg-white/80 px-4 py-3 text-sm shadow-inner focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200/50 transition-all" />
+                <select value={uRole} onChange={e=>setURole(e.target.value)} className="rounded-2xl border border-blue-200/50 bg-white/80 px-4 py-3 text-sm shadow-inner focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200/50 transition-all">
                   <option value="HEAD">HEAD</option>
                   <option value="TECH">TECH</option>
                   <option value="EMP">EMP</option>
                 </select>
-                <input type="password" value={uPass} onChange={e=>setUPass(e.target.value)} placeholder="كلمة المرور" className="rounded-2xl border border-primary/20 bg-white/60 px-4 py-3 text-sm shadow-inner focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+                <input type="password" value={uPass} onChange={e=>setUPass(e.target.value)} placeholder="كلمة المرور" className="rounded-2xl border border-blue-200/50 bg-white/80 px-4 py-3 text-sm shadow-inner focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200/50 transition-all" />
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <button className="btn-primary px-6 py-3 text-sm font-semibold" onClick={async()=>{
+                <button className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-6 py-3 text-sm font-semibold rounded-2xl shadow-md hover:shadow-lg transition-all" onClick={async()=>{
                   try{
                     setUInfo('')
                     await api.post('/users', { name: uName, email: uEmail, role: uRole, department: 'تقنية المعلومات', password: uPass })
@@ -349,7 +352,7 @@ export default function Head(){
                     setUInfo(msg)
                   }
                 }}>إنشاء</button>
-                {uInfo && <span className="text-xs text-primary">{uInfo}</span>}
+                {uInfo && <span className="text-xs text-blue-700">{uInfo}</span>}
               </div>
             </div>
           </div>
@@ -362,7 +365,7 @@ export default function Head(){
       {/* Assign Modal */}
       {selectedTicket && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 animate-slide-up">
-          <div className="card p-6 max-w-md w-full animate-slide-up">
+          <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-blue-200/30 p-6 max-w-md w-full animate-slide-up">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-medium">توجيه الطلب #{selectedTicket}</h3>
               <button onClick={()=>{ setSelectedTicket(null); setAssigneeId(''); setAssignPriority(''); setAssignNote('') }} className="text-gray-500 hover:text-gray-700">✕</button>
@@ -370,7 +373,7 @@ export default function Head(){
             <div className="space-y-3">
               <div>
                 <label className="block text-xs text-gray-600 mb-1">اختيار الفني *</label>
-                <select value={assigneeId} onChange={e=>setAssigneeId(e.target.value)} className="w-full border rounded px-3 py-2" required>
+                <select value={assigneeId} onChange={e=>setAssigneeId(e.target.value)} className="w-full border border-blue-200/50 rounded-xl px-3 py-2 bg-white/80 focus:border-blue-500 focus:ring-2 focus:ring-blue-200/50 transition-all" required>
                   <option value="">-- اختر فني --</option>
                   {techs.map(t => (
                     <option key={t.id} value={t.id}>{t.name} ({t.email})</option>
@@ -389,13 +392,13 @@ export default function Head(){
               </div>
               <div>
                 <label className="block text-xs text-gray-600 mb-1">ملاحظة التوجيه (اختياري)</label>
-                <textarea value={assignNote} onChange={e=>setAssignNote(e.target.value)} className="w-full border rounded px-3 py-2" rows="3" />
+                <textarea value={assignNote} onChange={e=>setAssignNote(e.target.value)} className="w-full border border-blue-200/50 rounded-xl px-3 py-2 bg-white/80 focus:border-blue-500 focus:ring-2 focus:ring-blue-200/50 transition-all" rows="3" />
               </div>
               <div className="flex gap-2">
-                <button onClick={handleAssign} className="flex-1 btn-primary">توجيه</button>
-                <button onClick={()=>{ setSelectedTicket(null); setAssigneeId(''); setAssignPriority(''); setAssignNote('') }} className="px-4 py-2 border rounded">إلغاء</button>
+                <button onClick={handleAssign} className="flex-1 bg-gradient-to-r from-blue-600 to-blue-500 text-white px-4 py-2 rounded-xl shadow-md hover:shadow-lg transition-all">توجيه</button>
+                <button onClick={()=>{ setSelectedTicket(null); setAssigneeId(''); setAssignPriority(''); setAssignNote('') }} className="px-4 py-2 border border-blue-200/50 rounded-xl hover:bg-blue-50/50 transition-colors">إلغاء</button>
               </div>
-              {assignInfo && <div className="text-sm text-gray-600">{assignInfo}</div>}
+              {assignInfo && <div className="text-sm text-blue-700">{assignInfo}</div>}
             </div>
           </div>
         </div>
@@ -406,16 +409,16 @@ export default function Head(){
 
 const SectionShell = forwardRef(function SectionShell({ title, subtitle, children, footerContent }, ref){
   return (
-    <section ref={ref} className="w-full animate-slide-up flex flex-col self-stretch gap-8 rounded-[36px] border border-primary/10 bg-white/90 px-6 py-10 sm:px-8 sm:py-12 lg:px-12 shadow-[0_40px_90px_-50px_rgba(9,84,66,0.4)] backdrop-blur">
+    <section ref={ref} className="w-full animate-slide-up flex flex-col self-stretch gap-8 rounded-[36px] border border-blue-200/30 bg-white/95 px-6 py-10 sm:px-8 sm:py-12 lg:px-12 shadow-[0_40px_90px_-50px_rgba(37,99,235,0.25)] backdrop-blur-xl">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div>
-          <h2 className="text-3xl font-bold text-primary">{title}</h2>
-          {subtitle && <p className="mt-3 text-sm text-gray-500 max-w-3xl">{subtitle}</p>}
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-700 to-blue-600 bg-clip-text text-transparent">{title}</h2>
+          {subtitle && <p className="mt-3 text-sm text-blue-700/70 max-w-3xl">{subtitle}</p>}
         </div>
       </div>
       {children}
       {footerContent && (
-        <div className="border-t border-primary/10 pt-4 text-right">
+        <div className="border-t border-blue-200/40 pt-4 text-right">
           {footerContent}
         </div>
       )}
@@ -424,18 +427,25 @@ const SectionShell = forwardRef(function SectionShell({ title, subtitle, childre
 })
 
 function StatCard({ label, value, hint, accent }){
+  const accentMap = {
+    "from-primary/90 to-primary/70": "from-blue-600/90 to-blue-500/70",
+    "from-emerald-500 to-emerald-400": "from-blue-500 to-blue-400",
+    "from-amber-500 to-amber-400": "from-blue-400 to-blue-300",
+    "from-rose-500 to-rose-400": "from-blue-500/80 to-blue-400/80"
+  }
+  const mappedAccent = accentMap[accent] || "from-blue-600/90 to-blue-500/70"
   return (
-    <div className="relative overflow-hidden rounded-[28px] border border-primary/15 bg-white/85 px-8 py-8 shadow-[0_35px_70px_-40px_rgba(9,84,66,0.45)]">
-      <div className={`absolute inset-x-8 -top-16 h-32 rounded-full blur-[120px] bg-gradient-to-r ${accent}`}></div>
+    <div className="relative overflow-hidden rounded-[28px] border border-blue-200/40 bg-white/90 px-8 py-8 shadow-lg hover:shadow-xl transition-all">
+      <div className={`absolute inset-x-8 -top-16 h-32 rounded-full blur-[120px] bg-gradient-to-r ${mappedAccent}`}></div>
       <div className="relative space-y-6">
-        <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-primary/70 uppercase">
+        <span className="inline-flex items-center rounded-full bg-blue-100/80 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-blue-700/80 uppercase">
           مؤشرات الأداء
         </span>
         <div className="space-y-1">
-          <div className="text-sm text-gray-500">{label}</div>
-          <div className="text-4xl font-semibold text-primary">{value}</div>
+          <div className="text-sm text-blue-700/70">{label}</div>
+          <div className="text-4xl font-semibold bg-gradient-to-r from-blue-700 to-blue-600 bg-clip-text text-transparent">{value}</div>
         </div>
-        <p className="text-xs text-gray-500 leading-relaxed">{hint}</p>
+        <p className="text-xs text-blue-600/70 leading-relaxed">{hint}</p>
       </div>
     </div>
   )
@@ -444,8 +454,8 @@ function StatCard({ label, value, hint, accent }){
 function Select({ label, value, onChange, options }){
   return (
     <div className="flex flex-col gap-2">
-      <label className="text-xs font-semibold tracking-[0.25em] uppercase text-primary/70">{label}</label>
-      <select value={value} onChange={e=>onChange(e.target.value)} className="w-full rounded-2xl border border-primary/20 bg-white/70 px-4 py-3 text-sm shadow-inner focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+      <label className="text-xs font-semibold tracking-[0.25em] uppercase text-blue-600/80">{label}</label>
+      <select value={value} onChange={e=>onChange(e.target.value)} className="w-full rounded-2xl border border-blue-200/50 bg-white/80 px-4 py-3 text-sm shadow-inner focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200/50 transition-all">
         {options.map(([v,l]) => <option key={v} value={v}>{l}</option>)}
       </select>
     </div>
@@ -455,12 +465,12 @@ function Select({ label, value, onChange, options }){
 function DateInput({ label, value, onChange }){
   return (
     <div className="flex flex-col gap-2 min-w-[160px] flex-1">
-      <label className="text-xs font-semibold tracking-[0.25em] uppercase text-primary/70">{label}</label>
+      <label className="text-xs font-semibold tracking-[0.25em] uppercase text-blue-600/80">{label}</label>
       <input
         type="date"
         value={value}
         onChange={e=>onChange(e.target.value)}
-        className="w-full rounded-2xl border border-primary/20 bg-white/70 px-4 py-3 text-sm shadow-inner focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+        className="w-full rounded-2xl border border-blue-200/50 bg-white/80 px-4 py-3 text-sm shadow-inner focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200/50 transition-all"
       />
     </div>
   )
@@ -475,7 +485,7 @@ function mapStatus(s){
 
 function Tab({ text, active, onClick }){
   return (
-    <button onClick={onClick} className={(active ? 'text-primary border-b-2 border-primary ' : 'text-gray-700 hover:text-primary ') + 'px-3 pb-1 cursor-pointer'}>
+    <button onClick={onClick} className={(active ? 'text-blue-600 border-b-2 border-blue-600 ' : 'text-gray-700 hover:text-blue-600 ') + 'px-3 pb-1 cursor-pointer transition-colors'}>
       {text}
     </button>
   )
@@ -483,9 +493,9 @@ function Tab({ text, active, onClick }){
 
 function Ability({ children }){
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-primary/10 bg-white/80 px-4 py-3 shadow-[0_18px_40px_-32px_rgba(9,84,66,0.45)]">
-      <span className="inline-flex h-2 w-2 items-center justify-center rounded-full bg-primary shadow-[0_0_0_6px_rgba(9,84,66,0.12)]"></span>
-      <span className="text-sm text-gray-600">{children}</span>
+    <div className="flex items-center gap-3 rounded-2xl border border-blue-200/40 bg-white/90 px-4 py-3 shadow-sm hover:shadow-md transition-all hover:border-blue-300/60 group">
+      <span className="inline-flex h-2 w-2 items-center justify-center rounded-full bg-blue-500 shadow-[0_0_0_6px_rgba(37,99,235,0.12)] group-hover:bg-blue-600 transition-colors"></span>
+      <span className="text-sm text-blue-700/80">{children}</span>
     </div>
   )
 }
@@ -538,16 +548,16 @@ function TicketProgress({ status }){
     <div className="flex items-center gap-2">
         {steps.map((step, idx)=>(
         <div key={step.key} className="flex items-center flex-1 last:flex-none">
-          <span className={`w-2.5 h-2.5 rounded-full transition-colors ${idx <= currentStep ? 'bg-primary shadow-[0_0_0_6px_rgba(17,94,89,0.08)]' : 'bg-gray-200'}`}></span>
+          <span className={`w-2.5 h-2.5 rounded-full transition-colors ${idx <= currentStep ? 'bg-blue-600 shadow-[0_0_0_6px_rgba(37,99,235,0.12)]' : 'bg-gray-200'}`}></span>
             {idx !== steps.length-1 && (
-            <span className={`h-0.5 flex-1 transition-colors ${idx < currentStep ? 'bg-primary' : 'bg-gray-200'}`}></span>
+            <span className={`h-0.5 flex-1 transition-colors ${idx < currentStep ? 'bg-blue-600' : 'bg-gray-200'}`}></span>
             )}
           </div>
         ))}
       </div>
-    <div className="flex justify-between text-[10px] text-gray-500 mt-1 font-medium">
+    <div className="flex justify-between text-[10px] text-blue-600/70 mt-1 font-medium">
         {steps.map(step=>(
-        <span key={step.key} className={currentStep === steps.findIndex(s=>s.key===step.key) ? 'text-primary' : ''}>{step.label}</span>
+        <span key={step.key} className={currentStep === steps.findIndex(s=>s.key===step.key) ? 'text-blue-700 font-semibold' : ''}>{step.label}</span>
         ))}
       </div>
       {status === 'DEFECT' && <div className="text-[10px] text-rose-500 mt-1">تم تعليم الطلب كتالف</div>}

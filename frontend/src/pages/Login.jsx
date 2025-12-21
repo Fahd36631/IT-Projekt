@@ -41,22 +41,26 @@ export default function Login() {
       <div className="blob blob-2"></div>
       <div className="grid-dots"></div>
       <div className="container-rtl w-full">
-        <section className="relative mx-auto max-w-5xl overflow-hidden rounded-[40px] border border-primary/10 bg-white/90 shadow-[0_45px_90px_-50px_rgba(9,84,66,0.55)] backdrop-blur">
-          <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl"></div>
-          <div className="absolute -bottom-28 -left-16 h-60 w-60 rounded-full bg-emerald-200/40 blur-3xl"></div>
+        <section className="relative mx-auto max-w-5xl overflow-hidden rounded-[40px] border border-blue-200/30 bg-white/95 shadow-[0_45px_90px_-50px_rgba(37,99,235,0.4)] backdrop-blur-xl">
+          <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl animate-pulse"></div>
+          <div className="absolute -bottom-28 -left-16 h-60 w-60 rounded-full bg-blue-300/20 blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-blue-400 to-blue-300"></div>
 
           <div className="grid gap-10 lg:grid-cols-5">
-            <aside className="relative lg:col-span-2 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent px-10 py-14">
+            <aside className="relative lg:col-span-2 bg-gradient-to-br from-blue-50 via-blue-50/50 to-white px-10 py-14 border-r border-blue-100/50">
               <div className="relative z-10 flex flex-col gap-8">
                 <div className="flex justify-center">
-                  <img src="/MOIALOGO.svg" alt="شعار الوزارة" className="h-28 sm:h-32 w-auto object-contain drop-shadow-lg" />
+                  <div className="relative">
+                    <div className="absolute inset-0 bg-blue-200/20 blur-2xl rounded-full"></div>
+                    <img src="/logo.jpeg" alt="شعار مطارات طيبة" className="relative h-28 sm:h-32 w-auto object-contain drop-shadow-xl" />
+                  </div>
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold text-primary">
+                  <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">
                     نظام تذاكر الدعم الفني
                   </h1>
-                  <p className="mt-3 text-sm leading-relaxed text-primary/70">
-                    بوابتك للوصول السريع إلى فرق الدعم الفني التابعة لوزارة الشؤون الإسلامية، مع متابعة لحظية لحالة الطلبات.
+                  <p className="mt-3 text-sm leading-relaxed text-blue-700/70">
+                    بوابتك للوصول السريع إلى فرق الدعم الفني التابعة لبوابة الدعم الفني مطارات طيبة، مع متابعة لحظية لحالة الطلبات.
                   </p>
                 </div>
                 <div className="flex flex-col gap-4">
@@ -77,10 +81,10 @@ export default function Login() {
 
               <form onSubmit={submit} className="space-y-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold tracking-[0.25em] uppercase text-primary/70">
+                  <label className="text-xs font-semibold tracking-[0.25em] uppercase text-blue-600/80">
                     البريد الإلكتروني
                   </label>
-                  <div className="rounded-3xl border border-primary/20 bg-white/70 p-1 shadow-inner focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
+                  <div className="rounded-3xl border border-blue-200/50 bg-white/80 p-1 shadow-inner focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200/50 transition-all">
                     <input
                       value={email}
                       onChange={(e)=>setEmail(e.target.value)}
@@ -93,10 +97,10 @@ export default function Login() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold tracking-[0.25em] uppercase text-primary/70">
+                  <label className="text-xs font-semibold tracking-[0.25em] uppercase text-blue-600/80">
                     كلمة المرور
                   </label>
-                  <div className="rounded-3xl border border-primary/20 bg-white/70 p-1 shadow-inner focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
+                  <div className="rounded-3xl border border-blue-200/50 bg-white/80 p-1 shadow-inner focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200/50 transition-all">
                     <input
                       type="password"
                       value={password}
@@ -116,7 +120,7 @@ export default function Login() {
 
                 <button
                   disabled={loading}
-                  className="btn-primary w-full rounded-[26px] py-3 text-sm font-semibold shadow-lg shadow-primary/30 transition hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-70"
+                  className="w-full rounded-[26px] py-3.5 text-sm font-semibold bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-500/30 transition-all hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-70 disabled:hover:translate-y-0"
                   type="submit"
                 >
                   {loading ? 'جاري الدخول...' : 'دخول'}
@@ -134,9 +138,12 @@ export default function Login() {
 
 function BadgePoint({ title, description }){
   return (
-    <div className="flex flex-col gap-1 rounded-2xl border border-primary/15 bg-white/70 px-5 py-4 shadow-inner">
-      <span className="text-sm font-semibold text-primary">{title}</span>
-      <span className="text-xs text-primary/70 leading-relaxed">{description}</span>
+    <div className="flex flex-col gap-1 rounded-2xl border border-blue-200/40 bg-white/80 px-5 py-4 shadow-sm hover:shadow-md transition-all hover:border-blue-300/60 group">
+      <div className="flex items-center gap-2">
+        <div className="w-1.5 h-1.5 rounded-full bg-blue-500 group-hover:bg-blue-600 transition-colors"></div>
+        <span className="text-sm font-semibold text-blue-700">{title}</span>
+      </div>
+      <span className="text-xs text-blue-600/70 leading-relaxed pr-4">{description}</span>
     </div>
   )
 }

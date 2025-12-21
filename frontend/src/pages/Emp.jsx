@@ -63,13 +63,16 @@ export default function Emp(){
 
   return (
     <div className="page-bg page-container">
-      <header className="bg-white/80 backdrop-blur sticky top-0 z-30 border-b">
+      <header className="bg-white/95 backdrop-blur-xl sticky top-0 z-30 border-b border-blue-100/50 shadow-sm">
         <div className="container-rtl py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <img src="/MOIALOGO.svg" className="h-9" />
+            <div className="relative">
+              <div className="absolute inset-0 bg-blue-100/30 blur-xl rounded-lg"></div>
+              <img src="/logo.jpeg" className="relative h-12 w-auto object-contain" alt="شعار مطارات طيبة" />
+            </div>
             <div>
-              <div className="text-primary font-semibold">واجهة الموظف</div>
-              <div className="text-xs text-gray-500">نظام تذاكر الدعم الفني</div>
+              <div className="text-blue-700 font-semibold">واجهة الموظف</div>
+              <div className="text-xs text-blue-600/70">نظام تذاكر الدعم الفني</div>
             </div>
           </div>
           <div className="flex w-full flex-wrap items-center justify-end gap-2 text-sm md:w-auto md:flex-nowrap">
@@ -83,17 +86,17 @@ export default function Emp(){
 
       <div className="container-rtl py-12 page-content flex flex-col gap-12">
         {tab==='new' && (
-          <section className="w-full animate-slide-up flex-1 flex flex-col self-stretch gap-10 rounded-[36px] border border-primary/10 bg-white/90 px-6 py-10 sm:px-8 sm:py-12 lg:px-12 shadow-[0_40px_80px_-40px_rgba(9,84,66,0.35)] backdrop-blur">
+          <section className="w-full animate-slide-up flex-1 flex flex-col self-stretch gap-10 rounded-[36px] border border-blue-200/30 bg-white/90 px-6 py-10 sm:px-8 sm:py-12 lg:px-12 shadow-[0_40px_80px_-40px_rgba(9,84,66,0.35)] backdrop-blur">
             <div className="flex flex-wrap items-start justify-between gap-8">
               <div>
-                <h1 className="text-3xl font-bold text-primary">طلب دعم جديد</h1>
+                <h1 className="text-3xl font-bold text-blue-700">طلب دعم جديد</h1>
                 <p className="mt-3 text-sm text-gray-500">املأ تفاصيل الجهاز والمشكلة، وسيقوم فريق الدعم بمتابعة طلبك فوراً.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-[220px]">
-                <div className="rounded-2xl border border-primary/10 bg-emerald-50/70 px-5 py-4 text-primary">
-                  <div className="text-xs font-semibold tracking-[0.2em] text-primary/70 uppercase">آخر تحديث</div>
+                <div className="rounded-2xl border border-blue-200/30 bg-emerald-50/70 px-5 py-4 text-blue-700">
+                  <div className="text-xs font-semibold tracking-[0.2em] text-blue-700/70 uppercase">آخر تحديث</div>
                   <div className="mt-1 text-xl font-bold">{new Date().toLocaleDateString('ar-SA')}</div>
-                  <div className="text-xs text-primary/70 mt-2">سيتم الإرسال عند النقر</div>
+                  <div className="text-xs text-blue-700/70 mt-2">سيتم الإرسال عند النقر</div>
                 </div>
                 <div className="rounded-2xl border border-sky-200 bg-sky-50 px-5 py-4 text-sky-600">
                   <div className="text-xs font-semibold tracking-[0.2em] text-sky-500 uppercase">التوجيه</div>
@@ -104,12 +107,12 @@ export default function Emp(){
 
             <form onSubmit={submit} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-12">
               <div className="sm:col-span-2 lg:col-span-4">
-                <label className="block text-xs font-semibold text-primary/80 mb-2 tracking-[0.25em] uppercase">نوع الجهاز</label>
+                <label className="block text-xs font-semibold text-blue-700/80 mb-2 tracking-[0.25em] uppercase">نوع الجهاز</label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 right-4 flex items-center text-primary/60">
+                  <span className="absolute inset-y-0 right-4 flex items-center text-blue-700/60">
                     <DeviceIcon type={deviceType} />
                   </span>
-                  <select value={deviceType} onChange={e=>setDeviceType(e.target.value)} className="w-full rounded-2xl border border-primary/20 bg-white/70 py-3 pl-4 pr-12 text-sm shadow-inner focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                  <select value={deviceType} onChange={e=>setDeviceType(e.target.value)} className="w-full rounded-2xl border border-blue-200/50/20 bg-white/70 py-3 pl-4 pr-12 text-sm shadow-inner focus:border-blue-200/50 focus:outline-none focus:ring-2 focus:ring-blue-200/50">
                     <option value="Printer">طابعة</option>
                     <option value="PC">حاسب مكتبي</option>
                     <option value="Scanner">سكانر</option>
@@ -118,13 +121,13 @@ export default function Emp(){
               </div>
 
               <div className="sm:col-span-2 lg:col-span-4">
-                <label className="block text-xs font-semibold text-primary/80 mb-2 tracking-[0.25em] uppercase">فئة/إصدار الجهاز</label>
-                <input value={deviceCategory} onChange={e=>setDeviceCategory(e.target.value)} className="w-full rounded-2xl border border-primary/20 bg-white/70 px-4 py-3 text-sm shadow-inner focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="مثال: HP LaserJet Pro" />
+                <label className="block text-xs font-semibold text-blue-700/80 mb-2 tracking-[0.25em] uppercase">فئة/إصدار الجهاز</label>
+                <input value={deviceCategory} onChange={e=>setDeviceCategory(e.target.value)} className="w-full rounded-2xl border border-blue-200/50/20 bg-white/70 px-4 py-3 text-sm shadow-inner focus:border-blue-200/50 focus:outline-none focus:ring-2 focus:ring-blue-200/50" placeholder="مثال: HP LaserJet Pro" />
               </div>
 
               <div className="sm:col-span-2 lg:col-span-4">
-                <label className="block text-xs font-semibold text-primary/80 mb-2 tracking-[0.25em] uppercase">أهمية الطلب</label>
-                <select value={priority} onChange={e=>setPriority(e.target.value)} className="w-full rounded-2xl border border-primary/20 bg-white/70 py-3 px-4 text-sm shadow-inner focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                <label className="block text-xs font-semibold text-blue-700/80 mb-2 tracking-[0.25em] uppercase">أهمية الطلب</label>
+                <select value={priority} onChange={e=>setPriority(e.target.value)} className="w-full rounded-2xl border border-blue-200/50/20 bg-white/70 py-3 px-4 text-sm shadow-inner focus:border-blue-200/50 focus:outline-none focus:ring-2 focus:ring-blue-200/50">
                   <option value="LOW">منخفض</option>
                   <option value="MED">متوسط</option>
                   <option value="HIGH">مرتفع</option>
@@ -133,32 +136,32 @@ export default function Emp(){
               </div>
 
               <div className="sm:col-span-2 lg:col-span-12">
-                <label className="block text-xs font-semibold text-primary/80 mb-2 tracking-[0.25em] uppercase">الملاحظات</label>
-                <div className="rounded-3xl border border-primary/20 bg-white/70 p-1 shadow-inner focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary">
+                <label className="block text-xs font-semibold text-blue-700/80 mb-2 tracking-[0.25em] uppercase">الملاحظات</label>
+                <div className="rounded-3xl border border-blue-200/50/20 bg-white/70 p-1 shadow-inner focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-blue-200/50">
                   <textarea value={notes} onChange={e=>setNotes(e.target.value)} className="w-full resize-none rounded-[26px] border-0 bg-transparent px-6 py-4 text-sm focus:outline-none" rows="5" placeholder="صف المشكلة أو الخدمة المطلوبة بالتفصيل" required />
                 </div>
               </div>
 
               <div className="sm:col-span-2 lg:col-span-12 flex flex-wrap items-center justify-between gap-4">
-                <button className="btn-primary px-8 py-3 text-sm font-semibold shadow-lg shadow-primary/30" type="submit">إرسال الطلب</button>
-                {info && <span className="text-sm text-primary">{info}</span>}
+                <button className="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-3 text-sm font-semibold rounded-2xl shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all" type="submit">إرسال الطلب</button>
+                {info && <span className="text-sm text-blue-700">{info}</span>}
               </div>
             </form>
           </section>
         )}
 
         {tab==='current' && (
-          <section className="w-full animate-slide-up flex-1 flex flex-col self-stretch gap-10 rounded-[36px] border border-primary/10 bg-white/90 px-6 py-10 sm:px-8 sm:py-12 lg:px-12 shadow-[0_40px_80px_-40px_rgba(9,84,66,0.35)] backdrop-blur">
+          <section className="w-full animate-slide-up flex-1 flex flex-col self-stretch gap-10 rounded-[36px] border border-blue-200/30 bg-white/90 px-6 py-10 sm:px-8 sm:py-12 lg:px-12 shadow-[0_40px_80px_-40px_rgba(9,84,66,0.35)] backdrop-blur">
             <div className="flex flex-wrap items-start justify-between gap-8">
               <div>
-                <h2 className="text-3xl font-bold text-primary">الطلبات الحالية</h2>
+                <h2 className="text-3xl font-bold text-blue-700">الطلبات الحالية</h2>
                 <p className="mt-3 text-sm text-gray-500">تابع كل ما يجري الآن على طلباتك، مع لمحة سريعة عن الحالات الحرجة.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 min-w-[220px] w-full sm:w-auto">
-                <div className="rounded-2xl border border-primary/10 bg-emerald-50/70 px-5 py-4 text-primary">
-                  <div className="text-xs font-semibold tracking-[0.2em] text-primary/70 uppercase">الإجمالي</div>
+                <div className="rounded-2xl border border-blue-200/30 bg-emerald-50/70 px-5 py-4 text-blue-700">
+                  <div className="text-xs font-semibold tracking-[0.2em] text-blue-700/70 uppercase">الإجمالي</div>
                   <div className="mt-1 text-3xl font-bold">{currentStats.total}</div>
-                  <div className="text-xs text-primary/70 mt-2">طلب قيد المتابعة</div>
+                  <div className="text-xs text-blue-700/70 mt-2">طلب قيد المتابعة</div>
                 </div>
                 <div className="rounded-2xl border border-amber-200 bg-amber-50/80 px-5 py-4 text-amber-600">
                   <div className="text-xs font-semibold tracking-[0.2em] text-amber-500 uppercase">حرجة</div>
@@ -180,31 +183,31 @@ export default function Emp(){
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-primary/20 bg-primary/5 py-16 px-8 text-center text-sm text-primary/70">
-                <svg viewBox="0 0 120 120" className="h-16 mb-4 text-primary/40" fill="none" stroke="currentColor" strokeWidth="6">
+              <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-blue-200/50/20 bg-blue-600/5 py-16 px-8 text-center text-sm text-blue-700/70">
+                <svg viewBox="0 0 120 120" className="h-16 mb-4 text-blue-700/40" fill="none" stroke="currentColor" strokeWidth="6">
                   <rect x="18" y="18" width="84" height="84" rx="18" strokeDasharray="6 10" />
                   <path d="M40 60h40M40 76h24" strokeLinecap="round" />
                   <circle cx="42" cy="40" r="8" strokeLinecap="round" />
                 </svg>
-                <div className="text-lg font-semibold text-primary mb-2">لا توجد طلبات حالية</div>
-                <p className="text-sm text-primary/60">ابدأ بطلب جديد أو انتظر تحديثاً من فريق الدعم.</p>
+                <div className="text-lg font-semibold text-blue-700 mb-2">لا توجد طلبات حالية</div>
+                <p className="text-sm text-blue-700/60">ابدأ بطلب جديد أو انتظر تحديثاً من فريق الدعم.</p>
               </div>
             )}
           </section>
         )}
 
         {tab==='history' && (
-          <section className="w-full animate-slide-up flex-1 flex flex-col self-stretch gap-10 rounded-[36px] border border-primary/10 bg-white/90 px-6 py-10 sm:px-8 sm:py-12 lg:px-12 shadow-[0_40px_80px_-40px_rgba(9,84,66,0.35)] backdrop-blur">
+          <section className="w-full animate-slide-up flex-1 flex flex-col self-stretch gap-10 rounded-[36px] border border-blue-200/30 bg-white/90 px-6 py-10 sm:px-8 sm:py-12 lg:px-12 shadow-[0_40px_80px_-40px_rgba(9,84,66,0.35)] backdrop-blur">
             <div className="flex flex-wrap items-start justify-between gap-8">
               <div>
-                <h2 className="text-3xl font-bold text-primary">الطلبات السابقة</h2>
+                <h2 className="text-3xl font-bold text-blue-700">الطلبات السابقة</h2>
                 <p className="mt-3 text-sm text-gray-500">سجل كامل لكل ما انتهى من طلباتك، مع تمييز الطلبات التي تحتاج متابعة إضافية.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 min-w-[220px] w-full sm:w-auto">
-                <div className="rounded-2xl border border-primary/10 bg-emerald-50/70 px-5 py-4 text-primary">
-                  <div className="text-xs font-semibold tracking-[0.2em] text-primary/70 uppercase">المكتملة</div>
+                <div className="rounded-2xl border border-blue-200/30 bg-emerald-50/70 px-5 py-4 text-blue-700">
+                  <div className="text-xs font-semibold tracking-[0.2em] text-blue-700/70 uppercase">المكتملة</div>
                   <div className="mt-1 text-3xl font-bold">{historyStats.completed}</div>
-                  <div className="text-xs text-primary/70 mt-2">تمت معالجتها بالكامل</div>
+                  <div className="text-xs text-blue-700/70 mt-2">تمت معالجتها بالكامل</div>
                 </div>
                 <div className="rounded-2xl border border-gray-200 bg-gray-50 px-5 py-4 text-gray-600">
                   <div className="text-xs font-semibold tracking-[0.2em] text-gray-500 uppercase">الإجمالي</div>
@@ -226,15 +229,15 @@ export default function Emp(){
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-primary/20 bg-primary/5 py-16 px-8 text-center text-sm text-primary/70">
-                <svg viewBox="0 0 120 120" className="h-16 mb-4 text-primary/40" fill="none" stroke="currentColor" strokeWidth="6">
+              <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-blue-200/50/20 bg-blue-600/5 py-16 px-8 text-center text-sm text-blue-700/70">
+                <svg viewBox="0 0 120 120" className="h-16 mb-4 text-blue-700/40" fill="none" stroke="currentColor" strokeWidth="6">
                   <rect x="18" y="24" width="84" height="72" rx="18" strokeDasharray="8 8" />
                   <path d="M36 24v-4a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v4" />
                   <path d="M42 60h36M42 78h24" strokeLinecap="round" />
                   <circle cx="42" cy="44" r="8" strokeLinecap="round" />
                 </svg>
-                <div className="text-lg font-semibold text-primary mb-2">لا توجد طلبات سابقة</div>
-                <p className="text-sm text-primary/60">عندما يتم إغلاق الطلبات ستظهر هنا مع كامل تفاصيلها.</p>
+                <div className="text-lg font-semibold text-blue-700 mb-2">لا توجد طلبات سابقة</div>
+                <p className="text-sm text-blue-700/60">عندما يتم إغلاق الطلبات ستظهر هنا مع كامل تفاصيلها.</p>
               </div>
             )}
           </section>
@@ -248,7 +251,7 @@ export default function Emp(){
 
 function Tab({ text, active, onClick }){
   return (
-    <button onClick={onClick} className={(active ? 'text-primary border-b-2 border-primary ' : 'text-gray-700 hover:text-primary ') + 'px-3 pb-1'}>
+    <button onClick={onClick} className={(active ? 'text-blue-600 border-b-2 border-blue-600 ' : 'text-gray-700 hover:text-blue-600 ') + 'px-3 pb-1 transition-colors'}>
       {text}
     </button>
   )
@@ -356,7 +359,7 @@ function getPriorityAccent(priority){
   if(priority === 'URGENT') return 'bg-rose-500'
   if(priority === 'HIGH') return 'bg-amber-500'
   if(priority === 'LOW') return 'bg-emerald-400'
-  return 'bg-primary'
+  return 'bg-blue-600'
 }
 
 // ==================== Style Helper Functions ====================
@@ -374,7 +377,7 @@ function getPriorityBadge(priority){
   if(priority === 'URGENT') return 'bg-rose-100 text-rose-700'
   if(priority === 'HIGH') return 'bg-amber-100 text-amber-700'
   if(priority === 'LOW') return 'bg-emerald-100 text-emerald-700'
-  return 'bg-primary/10 text-primary'
+  return 'bg-blue-600/10 text-blue-700'
 }
 
 function DeviceIcon({ type }){

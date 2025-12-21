@@ -5,11 +5,21 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: "#0b6b53", // ministry green tone
-          dark: "#0a5a46",
-          light: "#0f7e62",
+          DEFAULT: "#2563eb", // blue-600 - primary blue
+          dark: "#1e40af", // blue-800 - dark blue
+          light: "#3b82f6", // blue-500 - light blue
+          50: "#eff6ff",
+          100: "#dbeafe",
+          200: "#bfdbfe",
+          300: "#93c5fd",
+          400: "#60a5fa",
+          500: "#3b82f6",
+          600: "#2563eb",
+          700: "#1d4ed8",
+          800: "#1e40af",
+          900: "#1e3a8a",
         },
-        accent: "#f4b223", // golden accent
+        accent: "#60a5fa", // blue-400 - soft accent
       },
       fontFamily: {
         arabic: ["Tajawal", "system-ui", "sans-serif"],
